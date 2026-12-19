@@ -1,0 +1,73 @@
+[
+  {
+    "id": "f2a5c6e7d8b90123",
+    "type": "tab",
+    "label": "Security Camera - Fresh",
+    "disabled": false,
+    "info": "Fresh MQTT receiver for AI security camera."
+  },
+  {
+    "id": "b9c8d7e6f5a40123",
+    "type": "mqtt-broker",
+    "name": "Security Camera Fresh Broker",
+    "broker": "127.0.0.1",
+    "port": "1883",
+    "clientid": "security_camera_fresh_2026",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {}
+  },
+  {
+    "id": "c1d2e3f4a5b60987",
+    "type": "mqtt in",
+    "z": "f2a5c6e7d8b90123",
+    "name": "Person Detection",
+    "topic": "security/camera/detection",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "b9c8d7e6f5a40123",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 260,
+    "y": 180,
+    "wires": [
+      [
+        "d4e5f6a7b8c90123"
+      ]
+    ]
+  },
+  {
+    "id": "d4e5f6a7b8c90123",
+    "type": "debug",
+    "z": "f2a5c6e7d8b90123",
+    "name": "Camera Alerts",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 530,
+    "y": 180,
+    "wires": []
+  }
+]
